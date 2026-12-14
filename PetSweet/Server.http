@@ -1,0 +1,43 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@host=https://localhost
+@port=5200
+
+GET {{host}}:{{port}}/api/kinds
+
+###
+GET {{host}}:{{port}}/api/kinds/4e183ca9-6fb6-43b7-bce9-99cb6a2e1584
+
+###
+POST {{host}}:{{port}}/api/kinds
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiQnVpbHRJbiBBZG1pbmlzdHJhdG9yIiwiZW1haWwiOiJhZG1pbkBwZXRzd2VldC5jb20iLCJ1bmlxdWVfbmFtZSI6ImFkbWluQHBldHN3ZWV0LmNvbSIsInN1YiI6IjAxYTI2ZWZiLTkxYjAtNzIxZi04OTc0LTZhYjJlNzIyZWE1MyIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwibmJmIjoxNzk3MjM4NzU2LCJleHAiOjE3OTcyMzkwNTYsImlhdCI6MTc5NzIzODc1NiwiaXNzIjoiUGV0U3dlZXRJc3N1ZXIiLCJhdWQiOiJQZXRTd2VldEF1ZGllbmNlIn0.Q75oFGsZQQWCbNYEF7MJz3Qxclk6rzJXWqnzWsHM82k
+
+{
+  "name":"Kaplumbağa","sortIndex":0
+}
+
+###
+PUT {{host}}:{{port}}/api/kinds/01a26f4f-d640-7e68-beee-f2f13553e500
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiQnVpbHRJbiBBZG1pbmlzdHJhdG9yIiwiZW1haWwiOiJhZG1pbkBwZXRzd2VldC5jb20iLCJ1bmlxdWVfbmFtZSI6ImFkbWluQHBldHN3ZWV0LmNvbSIsInN1YiI6IjAxYTI2ZWZiLTkxYjAtNzIxZi04OTc0LTZhYjJlNzIyZWE1MyIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwibmJmIjoxNzk3MjM4NzU2LCJleHAiOjE3OTcyMzkwNTYsImlhdCI6MTc5NzIzODc1NiwiaXNzIjoiUGV0U3dlZXRJc3N1ZXIiLCJhdWQiOiJQZXRTd2VldEF1ZGllbmNlIn0.Q75oFGsZQQWCbNYEF7MJz3Qxclk6rzJXWqnzWsHM82k
+{
+  "name":"Kaplumbağa","sortIndex":4
+}
+
+###
+DELETE {{host}}:{{port}}/api/kinds/01a26f20-8176-7229-9b86-0f8bd779337c
+
+###
+POST {{host}}:{{port}}/api/auth/access-token
+Content-Type: application/json
+{
+  "userName":"admin@petsweet.com",
+  "password":"1",
+  "isPersistent":true
+}
+
+###
+POST {{host}}:{{port}}/api/auth/refresh-token
+
+###
+POST {{host}}:{{port}}/api/auth/logout
