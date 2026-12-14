@@ -2,6 +2,7 @@
 
 namespace PetSweet.Dto;
 
+[AutoMap(typeof(Entry), ReverseMap = true)]
 public record EntryDto
 {
     public Guid Id { get; set; }

@@ -16,4 +16,5 @@ public class AppDbContext(DbContextOptions options) : IdentityDbContext<User, Ro
     public DbSet<Kind> Kinds => Set<Kind>();
     public DbSet<Entry> Entries => Set<Entry>();
     public DbSet<Message> Messages => Set<Message>();
+    public DbSet<Province> Provinces => Set<Province>();
 }

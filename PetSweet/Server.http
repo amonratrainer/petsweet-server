@@ -41,3 +41,6 @@ POST {{host}}:{{port}}/api/auth/refresh-token
 
 ###
 POST {{host}}:{{port}}/api/auth/logout
+
+###
+GET {{host}}:{{port}}/api/provinces
