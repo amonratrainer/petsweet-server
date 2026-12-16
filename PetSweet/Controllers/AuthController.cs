@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -54,9 +55,10 @@ public class AuthController(
     }
 
     [HttpPost("logout")]
+    [Authorize]
     public async Task<IActionResult> Logout()
     {
-        var user = await userManager.Users.SingleOrDefaultAsync(p => p.RefreshToken != null && p.RefreshToken == Request.Cookies["RefreshToken"]);
+        var user = await userManager.GetUserAsync(User);
         if (user is null)
         {
             return Unauthorized("Invalid refresh token");
