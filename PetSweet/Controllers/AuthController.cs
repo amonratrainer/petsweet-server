@@ -33,7 +33,7 @@ public class AuthController(
         {
             return Unauthorized("Invalid username or password");
         }
-        
+
         await issueCookieResponse(user, model.IsPersistent);
         var token = await generateTokenForUser(user);
         return Ok(new { AccessToken = token });
@@ -42,7 +42,8 @@ public class AuthController(
     [HttpPost("refresh-token")]
     public async Task<IActionResult> RefreshToken()
     {
-        var user = await userManager.Users.SingleOrDefaultAsync(p => p.RefreshToken != null && p.RefreshToken == Request.Cookies["RefreshToken"]);
+        var refreshToken = Request.Cookies["RefreshToken"];
+        var user = await userManager.Users.SingleOrDefaultAsync(p => p.RefreshToken != null && p.RefreshToken == refreshToken);
         if (user is null)
         {
             return Unauthorized("Invalid refresh token");
