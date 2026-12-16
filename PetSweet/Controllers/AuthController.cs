@@ -15,13 +15,19 @@ namespace PetSweet.Controllers;
 [ApiController]
 public class AuthController(
     UserManager<User> userManager,
-    IConfiguration configuration
+    IConfiguration configuration,
+    IWebHostEnvironment env
     ) : ControllerBase
 {
 
     [HttpPost("access-token")]
     public async Task<IActionResult> AccessToken([FromBody] LoginRequest model)
     {
+        if (env.IsDevelopment())
+        {
+            Thread.Sleep(500);
+        }
+
         var user = await userManager.FindByNameAsync(model.UserName);
         if (user is null || !await userManager.CheckPasswordAsync(user, model.Password))
         {

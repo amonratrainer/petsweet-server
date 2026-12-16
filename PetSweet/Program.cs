@@ -43,10 +43,24 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ClientPolicy", policy =>
+    {
+        var urls = builder.Configuration.GetSection("ClientUrls").Get<string[]>();
+        policy.WithOrigins(urls!)
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials()
+              .SetPreflightMaxAge(TimeSpan.FromDays(1));
+    });
+});
 
 var app = builder.Build();
 
 await app.UsePetSweet();
+
+app.UseCors("ClientPolicy");
 
 app.UseHttpsRedirection();
 
